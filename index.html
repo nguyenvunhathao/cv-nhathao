@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Vũ Nhật Hạo — Product Builder</title>
+  <meta name="description" content="Product Builder, Designer, and AI-Native Maker based in Ho Chi Minh City. Turning ideas into shipped products." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #07070d;
+      --bg2: #0f0f1a;
+      --bg3: #15151f;
+      --border: rgba(255,255,255,0.07);
+      --text: #e8e8f0;
+      --muted: #8888a8;
+      --accent: #f0a030;
+      --accent2: #e06820;
+      --white: #ffffff;
+      --radius: 12px;
+      --transition: 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    section[id] { scroll-margin-top: 70px; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(7,7,13,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 2.5rem 5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+    h1.hero-name {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .hero-tagline {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+    .hero-tagline strong { color: var(--text); }
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 3rem;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #07070d;
+    }
+    .btn-primary:hover {
+      background: #fbb740;
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.2);
+      background: var(--bg3);
+      transform: translateY(-1px);
+    }
+
+    /* ── Section shared ── */
+    section { padding: 6rem 2.5rem; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+    h2.section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 3.5rem;
+    }
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── About ── */
+    #about { background: var(--bg2); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-body p {
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+    .about-body p:last-child { margin-bottom: 0; }
+    .about-body strong { color: var(--white); font-weight: 600; }
+    .about-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .sidebar-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+    }
+    .sidebar-card-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .sidebar-card p, .sidebar-card span {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .sidebar-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .sidebar-card a:hover { text-decoration: underline; }
+
+    /* ── Experience Timeline ── */
+    #experience { background: var(--bg); }
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--border);
+    }
+    .timeline-item {
+      position: relative;
+      padding: 0 0 3.5rem 2.5rem;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-dot {
+      position: absolute;
+      left: -5px;
+      top: 8px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+    .timeline-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.4rem;
+    }
+    .timeline-date {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    .timeline-role {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.15rem;
+    }
+    .timeline-company {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .timeline-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .timeline-bullets li {
+      position: relative;
+      padding-left: 1.1rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .timeline-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.75rem;
+      top: 0.1rem;
+    }
+
+    /* ── Projects ── */
+    #projects { background: var(--bg2); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: border-color var(--transition), transform var(--transition);
+      text-decoration: none;
+      color: inherit;
+    }
+    .project-card:hover {
+      border-color: rgba(240,160,48,0.35);
+      transform: translateY(-3px);
+    }
+    .project-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(240,160,48,0.12);
+      border: 1px solid rgba(240,160,48,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+    .project-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+    .project-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .stat-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 100px;
+      background: rgba(240,160,48,0.1);
+      color: var(--accent);
+      border: 1px solid rgba(240,160,48,0.18);
+    }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: auto;
+    }
+    .project-link svg { width: 13px; height: 13px; }
+
+    /* ── Skills ── */
+    #skills { background: var(--bg); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+    .skill-group-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .skill-tag {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* ── Contact ── */
+    #contact {
+      background: var(--bg2);
+      text-align: center;
+    }
+    .contact-inner {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 2rem 2.5rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+    footer p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    footer span { color: var(--accent); }
+
+    /* ── Fade-in animation ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+
+    /* ── Responsive ── */
+    @media (max-width: 720px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 1.25rem; }
+      section { padding: 4.5rem 1.25rem; }
+      #hero { padding: 7rem 1.25rem 4rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav>
+    <a href="#hero" class="nav-logo">Nhật Hạo<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section id="hero">
+    <div class="hero-eyebrow">Ho Chi Minh City, Vietnam</div>
+    <h1 class="hero-name fade-in">Nguyễn Vũ<br/>Nhật Hạo</h1>
+    <p class="hero-tagline fade-in fade-in-delay-1">
+      <strong>Product Builder · UX Designer · AI-Native Maker</strong>
+    </p>
+    <p class="hero-desc fade-in fade-in-delay-2">
+      I turn ideas into shipped products. From client negotiations to design systems to AI-powered tools — I operate across the full stack of product work and move fast without breaking things.
+    </p>
+    <div class="hero-ctas fade-in fade-in-delay-3">
+      <a href="#projects" class="btn btn-primary">See My Work</a>
+      <a href="mailto:nguyenvunhathao0105@gmail.com" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ── About ── -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="section-label">About</div>
+      <h2 class="section-title fade-in">Builder, not just planner.</h2>
+      <div class="about-grid">
+        <div class="about-body fade-in">
+          <p>
+            I started my career studying <strong>Entrepreneurship Management</strong> at the University of Economics Ho Chi Minh City — not because I wanted to become an executive, but because I was always more interested in making things work than talking about them.
+          </p>
+          <p>
+            Over the past five years at <strong>Rebo Agency</strong>, I grew from managing client projects to leading the design of internal products, building an education program from scratch, and shipping new business lines. I learned early that the best product people aren't specialists — they're the ones who can hold the whole picture together while still sweating the details.
+          </p>
+          <p>
+            Today I build with <strong>Claude, Cursor, and Figma</strong> — a small toolkit that lets me move at founder speed. Whether it's a design system for a B2B SaaS, an AI-powered insights product, or a work management platform, I care most about one thing: does it ship, and does it work?
+          </p>
+        </div>
+        <div class="about-sidebar">
+          <div class="sidebar-card fade-in fade-in-delay-1">
+            <div class="sidebar-card-label">Location</div>
+            <p>Ho Chi Minh City, Vietnam</p>
+          </div>
+          <div class="sidebar-card fade-in fade-in-delay-2">
+            <div class="sidebar-card-label">Education</div>
+            <p>University of Economics Ho Chi Minh City<br/>
+            <span style="color:var(--muted);font-size:0.85rem;">Entrepreneurship Management · 2017</span></p>
+          </div>
+          <div class="sidebar-card fade-in fade-in-delay-3">
+            <div class="sidebar-card-label">Portfolio</div>
+            <a href="https://behance.net/nguyenvunhathao" target="_blank" rel="noopener">behance.net/nguyenvunhathao ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ── Experience ── -->
+  <section id="experience">
+    <div class="section-inner">
+      <div class="section-label">Experience</div>
+      <h2 class="section-title fade-in">Where I've built.</h2>
+      <p class="section-sub fade-in">Five years of shipping across agencies, startups, and founder-mode projects.</p>
+
+      <div class="timeline">
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-dot"></div>
+          <div class="timeline-meta">
+            <span class="timeline-date">Jan 2021 — Present</span>
+          </div>
+          <div class="timeline-role">Product Management</div>
+          <div class="timeline-company">Rebo Agency · Ho Chi Minh City</div>
+          <ul class="timeline-bullets">
+            <li>Led client-facing project negotiations — defining scope, aligning expectations, and owning delivery from kickoff to launch.</li>
+            <li>Built and scaled REBO Academy: designed curriculum, trained students, and created sales funnels that turned education into an acquisition channel.</li>
+            <li>Developed internal digital products and new business lines, translating market opportunities into shipped concepts.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-dot"></div>
+          <div class="timeline-meta">
+            <span class="timeline-date">Jul 2024 — Sep 2025</span>
+          </div>
+          <div class="timeline-role">Design Lead</div>
+          <div class="timeline-company">ReOrc · Ho Chi Minh City</div>
+          <ul class="timeline-bullets">
+            <li>Led UX/UI design for ReOrc's core product — improved critical user flows, simplified interfaces, and shipped multiple features that raised usability across the board.</li>
+            <li>Built a scalable design system with reusable UI patterns that reduced design inconsistency and accelerated implementation cycles.</li>
+            <li>Partnered with product and engineering stakeholders to translate complex requirements into clean, buildable solutions.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-dot"></div>
+          <div class="timeline-meta">
+            <span class="timeline-date">Jul 2024 — Sep 2025</span>
+          </div>
+          <div class="timeline-role">Account Manager & Product Design</div>
+          <div class="timeline-company">WeSport · Ho Chi Minh City</div>
+          <ul class="timeline-bullets">
+            <li>Managed client relationships and sports venue partnerships, coordinating across customers, venue owners, and internal teams.</li>
+            <li>Repositioned the product's user experience to improve the booking journey for both users and partners.</li>
+            <li>Identified partnership opportunities and optimized communication workflows across multiple stakeholders.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <div class="timeline-dot"></div>
+          <div class="timeline-meta">
+            <span class="timeline-date">Early career</span>
+          </div>
+          <div class="timeline-role">Product Marketer</div>
+          <div class="timeline-company">Rebo Sport Booking · Ho Chi Minh City</div>
+          <ul class="timeline-bullets">
+            <li>Led product design and end-to-end digital execution across client and internal projects in a founder-led environment.</li>
+            <li>Managed client acquisition and business development while balancing product delivery and company operations.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ── Projects ── -->
+  <section id="projects">
+    <div class="section-inner">
+      <div class="section-label">Projects</div>
+      <h2 class="section-title fade-in">Things I've shipped.</h2>
+      <p class="section-sub fade-in">Real products, real users. Built with small teams and a bias for moving fast.</p>
+
+      <div class="projects-grid">
+
+        <a href="https://tinhtoc.com" target="_blank" rel="noopener" class="project-card fade-in">
+          <div class="project-icon">🗂️</div>
+          <div class="project-name">Tinh Toc</div>
+          <p class="project-desc">
+            A lean, fast work management platform designed for teams that hate bloated project tools. Focused on speed, clarity, and getting out of the way.
+          </p>
+          <div class="project-stats">
+            <span class="stat-pill">Product Management</span>
+            <span class="stat-pill">Mar 2026 – Now</span>
+          </div>
+          <div class="project-link">
+            Visit tinhtoc.com
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </div>
+        </a>
+
+        <a href="https://rebo.ai.vn" target="_blank" rel="noopener" class="project-card fade-in fade-in-delay-1">
+          <div class="project-icon">📊</div>
+          <div class="project-name">Rebo Finance</div>
+          <p class="project-desc">
+            An AI-powered financial insights product. Used Claude Code for rapid development, Perplexity for real-time research, and AI-assisted analysis to turn complex market data into structured, readable insights.
+          </p>
+          <div class="project-stats">
+            <span class="stat-pill">50+ WAU</span>
+            <span class="stat-pill">6-month growth</span>
+            <span class="stat-pill">AI-native</span>
+          </div>
+          <div class="project-link">
+            Visit rebo.ai.vn
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </div>
+        </a>
+
+        <a href="https://jobs.nhathao.com" target="_blank" rel="noopener" class="project-card fade-in fade-in-delay-2">
+          <div class="project-icon">🤖</div>
+          <div class="project-name">AI's Impact on Employment in Vietnam</div>
+          <p class="project-desc">
+            A data-driven landing page built with VietJobs data, Claude Code, and DeepSeek API — transforming raw job-market data into insights about how AI is reshaping Vietnam's workforce.
+          </p>
+          <div class="project-stats">
+            <span class="stat-pill">1,000+ organic visits</span>
+            <span class="stat-pill">Week 1</span>
+            <span class="stat-pill">DeepSeek API</span>
+          </div>
+          <div class="project-link">
+            Visit jobs.nhathao.com
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ── Skills ── -->
+  <section id="skills">
+    <div class="section-inner">
+      <div class="section-label">Skills</div>
+      <h2 class="section-title fade-in">What I work with.</h2>
+
+      <div class="skills-grid">
+        <div class="fade-in">
+          <div class="skill-group-title">Build Tools</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Claude Code</span>
+            <span class="skill-tag">Cursor</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag">DeepSeek API</span>
+            <span class="skill-tag">Perplexity</span>
+          </div>
+        </div>
+        <div class="fade-in fade-in-delay-1">
+          <div class="skill-group-title">Product</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Product Management</span>
+            <span class="skill-tag">UX/UI Design</span>
+            <span class="skill-tag">Design Systems</span>
+            <span class="skill-tag">Product Strategy</span>
+          </div>
+        </div>
+        <div class="fade-in fade-in-delay-2">
+          <div class="skill-group-title">Growth & Business</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Product Marketing</span>
+            <span class="skill-tag">Business Development</span>
+            <span class="skill-tag">Client Management</span>
+            <span class="skill-tag">Go-to-Market</span>
+          </div>
+        </div>
+        <div class="fade-in fade-in-delay-3">
+          <div class="skill-group-title">Ways of Working</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Founder-mode execution</span>
+            <span class="skill-tag">Cross-functional teams</span>
+            <span class="skill-tag">Education programs</span>
+            <span class="skill-tag">Rapid prototyping</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ── Contact ── -->
+  <section id="contact">
+    <div class="section-inner contact-inner">
+      <div class="section-label" style="justify-content:center;">Contact</div>
+      <h2 class="section-title fade-in">Let's build something.</h2>
+      <p class="section-sub fade-in" style="margin: 0.75rem auto 0; text-align:center;">
+        I'm always open to interesting product challenges, design conversations, or collaborations. Drop me a line.
+      </p>
+      <div class="contact-links fade-in">
+        <a href="mailto:nguyenvunhathao0105@gmail.com" class="btn btn-primary">
+          Email Me
+        </a>
+        <a href="https://behance.net/nguyenvunhathao" target="_blank" rel="noopener" class="btn btn-ghost">
+          Behance Portfolio ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <p>Designed & built by <span>Nguyễn Vũ Nhật Hạo</span> · Ho Chi Minh City · 2025</p>
+  </footer>
+
+  <script>
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Hero elements visible immediately
+    document.querySelectorAll('#hero .fade-in').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 100);
+    });
+  </script>
+</body>
+</html>
